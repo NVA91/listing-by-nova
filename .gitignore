@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Next.js Build Output
+.next/
+out/
+
+# Env Files - NIEMALS ins Git!
+.env
+.env.local
+.env.*.local
+
+# Prisma generated
+prisma/db/
+
+# Fremde Projekte / Referenzmaterial
+Next-js-Boilerplate-main/
+ui-buttons-main/
+
+# DB
+db/
+
+# Misc
+.DS_Store
+*.log

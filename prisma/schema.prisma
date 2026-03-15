@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ShoppingList {
+  id          String         @id @default(cuid())
+  name        String
+  isCompleted Boolean        @default(false)
+  items       ShoppingItem[]
+  createdAt   DateTime       @default(now())
+}
+
+model ShoppingItem {
+  id             String        @id @default(cuid())
+  name           String
+  url            String?
+  isPurchased    Boolean       @default(false)
+  shoppingListId String
+  shoppingList   ShoppingList  @relation(fields: [shoppingListId], references: [id], onDelete: Cascade)
+  createdAt      DateTime      @default(now())
+}
+
+model TodoItem {
+  id          String    @id @default(cuid())
+  title       String
+  priority    String    @default("NORMAL")
+  status      String    @default("PENDING")
+  dueDate     DateTime?
+  isImportant Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+}
+
+model CalendarNote {
+  id        String   @id @default(cuid())
+  title     String
+  content   String?
+  date      DateTime
+  createdAt DateTime @default(now())
+}
